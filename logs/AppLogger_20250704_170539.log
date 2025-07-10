@@ -1,0 +1,7 @@
+2025-07-04 17:05:39 | ERROR    | AppLogger | WARNING: OPENROUTER_API_KEY environment variable not found!
+2025-07-04 17:05:39 | INFO     | AppLogger | API access will be disabled until a valid key is provided.
+2025-07-04 17:05:39 | INFO     | AppLogger | Application started.
+2025-07-04 17:05:39 | INFO     | AppLogger | Backup created at db/algo_wiki.db/backup_20250704_170539.db.
+2025-07-04 17:05:39 | INFO     | AppLogger | Scheduler started.
+2025-07-04 17:05:39 | INFO     | AppLogger | Generating website.
+2025-07-04 17:05:39 | INFO     | AppLogger | Website generated.

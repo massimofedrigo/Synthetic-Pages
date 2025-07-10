@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edmonds-Karp Algorithm | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Edmonds-Karp Algorithm</h2>
+            <p>An implementation of the Ford-Fulkerson method using BFS to find augmenting paths for solving maximum flow problems in flow networks.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(|V||E|^2)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(|V|^2)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>The Edmonds-Karp algorithm computes the maximum flow in a flow network from a source to a sink. Unlike the generic Ford-Fulkerson method, it specifically uses Breadth-First Search (BFS) to find the shortest augmenting path (in terms of edges) at each iteration. This guarantees polynomial time complexity and avoids the potential infinite-loop pitfalls of depth-first approaches in networks with irrational capacities.</p><p>The algorithm maintains a residual graph where edges represent remaining capacities. In each iteration, BFS discovers a path from source to sink with available capacity. The flow is augmented by the minimum residual capacity (bottleneck) along this path, and the residual graph is updated by reducing forward edge capacities and increasing reverse edge capacities to allow flow redirection.</p><p>A key property is that the shortest path distance from source to sink increases monotonically with each flow augmentation. This ensures termination after O(|V||E|) augmentations, leading to an overall time complexity of O(|V||E|^2). The algorithm is widely used due to its efficiency guarantees and simplicity compared to more complex maximum-flow algorithms.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(|V||E|^2)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(|V||E|^2)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(|V||E|^2)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(|V|^2)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>edmonds_karp_algorithm.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+#include <stdbool.h>
+
+#define MIN(a,b) ((a) < (b) ? (a) : (b))
+
+int edmonds_karp(int **graph, int n, int source, int sink) {
+    // Create residual graph
+    int **residual = (int **)malloc(n * sizeof(int *));
+    for (int i = 0; i < n; i++) {
+        residual[i] = (int *)malloc(n * sizeof(int));
+        for (int j = 0; j < n; j++) {
+            residual[i][j] = graph[i][j];
+        }
+    }
+
+    int *parent = (int *)malloc(n * sizeof(int));
+    int max_flow = 0;
+
+    while (true) {
+        // BFS initialization
+        bool *visited = (bool *)calloc(n, sizeof(bool));
+        int *queue = (int *)malloc(n * sizeof(int));
+        int front = 0, rear = 0;
+        
+        queue[rear++] = source;
+        visited[source] = true;
+        parent[source] = -1;
+        bool found = false;
+        
+        // BFS to find augmenting path
+        while (front < rear) {
+            int u = queue[front++];
+            for (int v = 0; v < n; v++) {
+                if (!visited[v] && residual[u][v] > 0) {
+                    visited[v] = true;
+                    parent[v] = u;
+                    queue[rear++] = v;
+                    if (v == sink) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            if (found) break;
+        }
+        free(visited);
+        free(queue);
+        
+        if (!found) break; // No augmenting path
+        
+        // Find bottleneck capacity
+        int path_flow = INT_MAX;
+        for (int v = sink; v != source; v = parent[v]) {
+            int u = parent[v];
+            path_flow = MIN(path_flow, residual[u][v]);
+        }
+        
+        // Update residual capacities
+        for (int v = sink; v != source; v = parent[v]) {
+            int u = parent[v];
+            residual[u][v] -= path_flow;
+            residual[v][u] += path_flow;
+        }
+        
+        max_flow += path_flow;
+    }
+    
+    // Free memory
+    for (int i = 0; i < n; i++) free(residual[i]);
+    free(residual);
+    free(parent);
+    
+    return max_flow;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>edmonds_karp_algorithm.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+#include <algorithm>
+using namespace std;
+
+int edmondsKarp(vector<vector<int>>& graph, int source, int sink) {
+    int n = graph.size();
+    vector<vector<int>> residual = graph; // Residual graph
+    vector<int> parent(n, -1);
+    int max_flow = 0;
+
+    // BFS to find augmenting path
+    auto bfs = [&]() -> bool {
+        vector<bool> visited(n, false);
+        queue<int> q;
+        q.push(source);
+        visited[source] = true;
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            for (int v = 0; v < n; v++) {
+                if (!visited[v] && residual[u][v] > 0) {
+                    visited[v] = true;
+                    parent[v] = u;
+                    q.push(v);
+                    if (v == sink) return true;
+                }
+            }
+        }
+        return false;
+    };
+
+    // Augment flow while path exists
+    while (bfs()) {
+        int path_flow = INT_MAX;
+        // Find bottleneck capacity
+        for (int v = sink; v != source; v = parent[v]) {
+            int u = parent[v];
+            path_flow = min(path_flow, residual[u][v]);
+        }
+        // Update residual capacities
+        for (int v = sink; v != source; v = parent[v]) {
+            int u = parent[v];
+            residual[u][v] -= path_flow;
+            residual[v][u] += path_flow;
+        }
+        max_flow += path_flow;
+    }
+    return max_flow;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>edmonds_karp_algorithm.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">from collections import deque
+
+def edmonds_karp(graph, source, sink):
+    n = len(graph)
+    # Create residual graph and initialize with original capacities
+    residual = [row[:] for row in graph]
+    parent = [-1] * n
+    max_flow = 0
+
+    # BFS to find augmenting path
+    def bfs():
+        visited = [False] * n
+        queue = deque([source])
+        visited[source] = True
+        while queue:
+            u = queue.popleft()
+            for v in range(n):
+                if not visited[v] and residual[u][v] > 0:
+                    visited[v] = True
+                    parent[v] = u
+                    queue.append(v)
+                    if v == sink:
+                        return True
+        return False
+
+    # Augment flow while path exists
+    while bfs():
+        path_flow = float('inf')
+        v = sink
+        # Find bottleneck capacity
+        while v != source:
+            u = parent[v]
+            path_flow = min(path_flow, residual[u][v])
+            v = u
+        # Update residual capacities
+        v = sink
+        while v != source:
+            u = parent[v]
+            residual[u][v] -= path_flow
+            residual[v][u] += path_flow
+            v = u
+        max_flow += path_flow
+    return max_flow</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/graph.html">
+                    Graph
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/network flow.html">
+                    Network Flow
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/maximum flow.html">
+                    Maximum Flow
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>The algorithm was published in 1972, independently by Edmonds and Karp, though it's a refinement of the 1956 Ford-Fulkerson method. | Despite its age, it remains a practical choice for medium-sized flow networks due to its simplicity and predictable performance. | The BFS selection strategy ensures the algorithm terminates even with irrational edge capacities, unlike some Ford-Fulkerson implementations.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1972</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Jack Edmonds and Richard Karp</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

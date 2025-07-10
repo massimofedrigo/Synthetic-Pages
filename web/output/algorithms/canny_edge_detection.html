@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canny Edge Detection | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Canny Edge Detection</h2>
+            <p>Multi-stage algorithm for robust edge detection using Gaussian filtering, gradient calculation, non-maximum suppression, and hysteresis thresholding.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(wh)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(wh)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>The Canny Edge Detection algorithm is a widely used method for identifying edges in digital images. It consists of multiple stages designed to minimize noise interference while accurately detecting edges. First, a Gaussian filter is applied to smooth the image and reduce high-frequency noise.</p><p>Next, the algorithm calculates intensity gradients using Sobel operators to highlight regions with significant spatial derivatives. These gradients are then thinned using non-maximum suppression, which removes pixels not considered part of an edge.</p><p>The final stages involve hysteresis thresholding, where two thresholds are applied to distinguish strong and weak edges. Weak edges are retained only if connected to strong edges, ensuring robustness against noise. This approach balances sensitivity and localization, making it a gold standard in edge detection.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(wh)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(wh)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(wh)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(wh)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>canny_edge_detection.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdio.h>
+#include <opencv2/opencv.h>
+
+IplImage* canny_edge_detection(IplImage* image, int low=50, int high=100) {
+    IplImage* gray = cvCreateImage(cvGetSize(image), IPL_DEPTH_8U, 1);
+    IplImage* blurred = cvCreateImage(cvGetSize(image), IPL_DEPTH_8U, 1);
+    IplImage* edges = cvCreateImage(cvGetSize(image), IPL_DEPTH_8U, 1);
+    
+    if (image->nChannels > 1)
+        cvCvtColor(image, gray, CV_BGR2GRAY);
+    else
+        cvCopy(image, gray);
+    
+    cvSmooth(gray, blurred, CV_GAUSSIAN, 5, 5);
+    cvCanny(blurred, edges, low, high);
+    
+    cvReleaseImage(&gray);
+    cvReleaseImage(&blurred);
+    return edges;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>canny_edge_detection.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <opencv2/opencv.hpp>
+
+cv::Mat cannyEdgeDetection(cv::Mat image, int low=50, int high=100) {
+    cv::Mat gray, blurred, edges;
+    
+    if (image.channels() > 1)
+        cv::cvtColor(image, gray, cv::COLOR_BGR2GRAY);
+    else
+        gray = image.clone();
+    
+    cv::GaussianBlur(gray, blurred, cv::Size(5, 5), 0);
+    cv::Canny(blurred, edges, low, high);
+    return edges;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>canny_edge_detection.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">import cv2
+import numpy as np
+
+def canny_edge_detection(image, low=50, high=100):
+    # Convert to grayscale if needed
+    if len(image.shape) > 2:
+        image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    
+    # Apply Gaussian blur
+    blurred = cv2.GaussianBlur(image, (5, 5), 0)
+    
+    # Compute gradients using Sobel operators
+    grad_x = cv2.Sobel(blurred, cv2.CV_64F, 1, 0, ksize=3)
+    grad_y = cv2.Sobel(blurred, cv2.CV_64F, 0, 1, ksize=3)
+    
+    # Calculate magnitude and direction
+    grad_mag = np.hypot(grad_x, grad_y)
+    grad_dir = np.arctan2(grad_y, grad_x) * 180 / np.pi
+    
+    # Non-maximum suppression (simplified)
+    suppressed = np.zeros_like(grad_mag)
+    # ... (implementation details omitted for brevity)
+    
+    # Hysteresis thresholding
+    edges = cv2.Canny(blurred, low, high)
+    return edges</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/computer vision.html">
+                    Computer Vision
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/edge detection.html">
+                    Edge Detection
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/image processing.html">
+                    Image Processing
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>Developed as part of Canny's master's thesis at MIT; Often cited as the 'optimal' edge detector under specific criteria; Inspired by earlier work in signal processing and gradient analysis.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1986</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>John Canny</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

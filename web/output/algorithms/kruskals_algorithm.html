@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kruskal'S Algorithm | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Kruskal'S Algorithm</h2>
+            <p>A greedy algorithm that finds a minimum spanning tree for a connected weighted graph. It sorts all edges by weight and adds them to the MST if they don't form a cycle.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(|E| log |V|)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(|V| + |E|)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>Kruskal's algorithm constructs a Minimum Spanning Tree (MST) for a connected, undirected graph with weighted edges. The algorithm operates by initially treating each vertex as an independent tree in a forest. All edges in the graph are sorted in non-decreasing order of their weights.</p><p>The sorted edges are processed sequentially. For each edge, if the vertices it connects belong to different trees (i.e., adding the edge won't create a cycle), the edge is added to the MST, and the two trees are merged. This cycle detection is efficiently handled using the Union-Find (Disjoint Set Union) data structure.</p><p>The algorithm terminates when all vertices are connected, resulting in a single tree that spans all vertices with the minimum possible total edge weight. Kruskal's is optimal for sparse graphs due to its dependence on edge sorting rather than vertex operations.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(|E| α(|V|))</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(|E| log |V|)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(|E| log |V|)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(|V| + |E|)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>kruskals_algorithm.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    int u, v, weight;
+} Edge;
+
+typedef struct {
+    int *parent;
+    int *rank;
+    int n;
+} UnionFind;
+
+UnionFind* uf_create(int n) {
+    UnionFind *uf = (UnionFind*)malloc(sizeof(UnionFind));
+    uf->parent = (int*)malloc(n * sizeof(int));
+    uf->rank = (int*)calloc(n, sizeof(int));
+    uf->n = n;
+    for (int i = 0; i < n; i++)
+        uf->parent[i] = i;
+    return uf;
+}
+
+int uf_find(UnionFind *uf, int x) {
+    if (uf->parent[x] != x)
+        uf->parent[x] = uf_find(uf, uf->parent[x]);
+    return uf->parent[x];
+}
+
+int uf_union(UnionFind *uf, int x, int y) {
+    int root_x = uf_find(uf, x);
+    int root_y = uf_find(uf, y);
+    if (root_x == root_y) return 0;
+    if (uf->rank[root_x] < uf->rank[root_y])
+        uf->parent[root_x] = root_y;
+    else if (uf->rank[root_x] > uf->rank[root_y])
+        uf->parent[root_y] = root_x;
+    else {
+        uf->parent[root_y] = root_x;
+        uf->rank[root_x]++;
+    }
+    return 1;
+}
+
+void uf_free(UnionFind *uf) {
+    free(uf->parent);
+    free(uf->rank);
+    free(uf);
+}
+
+int compare_edges(const void *a, const void *b) {
+    Edge *edgeA = (Edge*)a;
+    Edge *edgeB = (Edge*)b;
+    return edgeA->weight - edgeB->weight;
+}
+
+Edge* kruskal(Edge edges[], int num_edges, int num_vertices, int *mst_size) {
+    qsort(edges, num_edges, sizeof(Edge), compare_edges);
+    UnionFind *uf = uf_create(num_vertices);
+    Edge *mst = (Edge*)malloc((num_vertices - 1) * sizeof(Edge));
+    *mst_size = 0;
+    
+    for (int i = 0; i < num_edges && *mst_size < num_vertices - 1; i++) {
+        if (uf_union(uf, edges[i].u, edges[i].v)) {
+            mst[*mst_size] = edges[i];
+            (*mst_size)++;
+        }
+    }
+    uf_free(uf);
+    return mst;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>kruskals_algorithm.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class UnionFind {
+    vector<int> parent, rank;
+public:
+    UnionFind(int n) {
+        parent.resize(n);
+        rank.resize(n, 0);
+        for (int i = 0; i < n; i++)
+            parent[i] = i;
+    }
+    
+    int find(int x) {
+        if (parent[x] != x)
+            parent[x] = find(parent[x]);
+        return parent[x];
+    }
+    
+    bool unite(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+        if (rootX == rootY) return false;
+        if (rank[rootX] < rank[rootY])
+            parent[rootX] = rootY;
+        else if (rank[rootX] > rank[rootY])
+            parent[rootY] = rootX;
+        else {
+            parent[rootY] = rootX;
+            rank[rootX]++;
+        }
+        return true;
+    }
+};
+
+vector<vector<int>> kruskal(int vertices, vector<vector<int>>& edges) {
+    // Sort edges by weight
+    sort(edges.begin(), edges.end(), [](const vector<int>& a, const vector<int>& b) {
+        return a[2] < b[2];
+    });
+    
+    UnionFind uf(vertices);
+    vector<vector<int>> mst;
+    int total_weight = 0;
+    
+    for (auto& edge : edges) {
+        int u = edge[0], v = edge[1], w = edge[2];
+        if (uf.unite(u, v)) {
+            mst.push_back({u, v, w});
+            total_weight += w;
+            if (mst.size() == vertices - 1) break;
+        }
+    }
+    return mst; // MST edges
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>kruskals_algorithm.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    def union(self, x, y):
+        root_x = self.find(x)
+        root_y = self.find(y)
+        if root_x == root_y:
+            return False
+        if self.rank[root_x] < self.rank[root_y]:
+            self.parent[root_x] = root_y
+        elif self.rank[root_x] > self.rank[root_y]:
+            self.parent[root_y] = root_x
+        else:
+            self.parent[root_y] = root_x
+            self.rank[root_x] += 1
+        return True
+
+def kruskal(vertices, edges):
+    """
+    Finds MST using Kruskal's algorithm
+    :param vertices: Number of vertices
+    :param edges: List of [u, v, weight] tuples
+    :return: List of edges in the MST and total weight
+    """
+    uf = UnionFind(vertices)
+    edges.sort(key=lambda x: x[2])  # Sort by weight
+    mst = []
+    total_weight = 0
+    
+    for u, v, w in edges:
+        if uf.union(u, v):
+            mst.append((u, v, w))
+            total_weight += w
+            if len(mst) == vertices - 1:
+                break
+    return mst, total_weight</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/greedy.html">
+                    Greedy
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/graph.html">
+                    Graph
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/minimum spanning tree.html">
+                    Minimum Spanning Tree
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/mst.html">
+                    Mst
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>Kruskal's algorithm was published in the Proceedings of the American Mathematical Society in 1956. It can be modified to detect communities in networks by halting early when a specified number of clusters remain. The algorithm is named after Joseph Kruskal, who was the younger brother of the renowned mathematician Martin Kruskal.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1956</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Joseph Kruskal</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

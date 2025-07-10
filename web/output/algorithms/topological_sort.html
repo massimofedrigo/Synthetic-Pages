@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topological Sort | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Topological Sort</h2>
+            <p>An algorithm for ordering vertices in a directed acyclic graph (DAG) such that for every directed edge u→v, u comes before v. Used in task scheduling and dependency resolution.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(V + E)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(V)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>Topological sort is a linear ordering of the vertices of a directed acyclic graph (DAG) where each node appears before all nodes it points to. It is primarily used to resolve dependencies in systems like package managers, build systems, and course scheduling.</p><p>The algorithm can be implemented using either Kahn's algorithm (based on in-degree counts) or depth-first search (DFS). Kahn's algorithm repeatedly removes nodes with zero in-degree, while the DFS approach processes nodes in reverse post-order. Both methods ensure the topological order constraint is satisfied.</p><p>If the graph contains a cycle, topological sorting is impossible, as cyclic dependencies cannot be linearly ordered. This property makes it useful for detecting cycles in directed graphs implicitly.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(V + E)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(V + E)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(V + E)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(V)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>topological_sort.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdlib.h>
+
+typedef struct Node {
+    int vertex;
+    struct Node* next;
+} Node;
+
+int* topological_sort(int num_vertices, int** edges, int edge_count, int* result_size) {
+    Node** adj = (Node**)calloc(num_vertices, sizeof(Node*));
+    int* in_degree = (int*)calloc(num_vertices, sizeof(int));
+    
+    for (int i = 0; i < edge_count; ++i) {
+        int u = edges[i][0], v = edges[i][1];
+        Node* new_node = (Node*)malloc(sizeof(Node));
+        new_node->vertex = v;
+        new_node->next = adj[u];
+        adj[u] = new_node;
+        in_degree[v]++;
+    }
+    
+    int* queue = (int*)malloc(num_vertices * sizeof(int));
+    int front = 0, rear = 0;
+    for (int i = 0; i < num_vertices; ++i)
+        if (in_degree[i] == 0) queue[rear++] = i;
+    
+    int* result = (int*)malloc(num_vertices * sizeof(int));
+    int idx = 0;
+    while (front < rear) {
+        int u = queue[front++];
+        result[idx++] = u;
+        for (Node* node = adj[u]; node != NULL; node = node->next) {
+            int v = node->vertex;
+            if (--in_degree[v] == 0)
+                queue[rear++] = v;
+        }
+    }
+    
+    free(adj);
+    free(in_degree);
+    free(queue);
+    
+    *result_size = (idx == num_vertices) ? idx : 0;
+    return result;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>topological_sort.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <vector>
+#include <queue>
+using namespace std;
+
+vector<int> topological_sort(int num_vertices, vector<pair<int, int>>& edges) {
+    vector<vector<int>> adj(num_vertices);
+    vector<int> in_degree(num_vertices, 0);
+    for (auto& edge : edges) {
+        adj[edge.first].push_back(edge.second);
+        in_degree[edge.second]++;
+    }
+    
+    queue<int> q;
+    for (int i = 0; i < num_vertices; ++i)
+        if (in_degree[i] == 0) q.push(i);
+    
+    vector<int> result;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        result.push_back(u);
+        for (int v : adj[u]) {
+            if (--in_degree[v] == 0)
+                q.push(v);
+        }
+    }
+    
+    return result.size() == num_vertices ? result : vector<int>();
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>topological_sort.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">from collections import deque
+
+def topological_sort(vertices, edges):
+    adj = {u: [] for u in vertices}
+    in_degree = {u: 0 for u in vertices}
+    for u, v in edges:
+        adj[u].append(v)
+        in_degree[v] += 1
+    
+    queue = deque([u for u in in_degree if in_degree[u] == 0])
+    result = []
+    
+    while queue:
+        u = queue.popleft()
+        result.append(u)
+        for v in adj[u]:
+            in_degree[v] -= 1
+            if in_degree[v] == 0:
+                queue.append(v)
+    
+    return result if len(result) == len(vertices) else None  # None if cycle exists</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/sorting.html">
+                    Sorting
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/graph algorithms.html">
+                    Graph Algorithms
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/scheduling.html">
+                    Scheduling
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>1. Used in Unix's 'make' utility to determine build order. 2. A DAG can have multiple valid topological orders. 3. Kahn's algorithm indirectly detects cycles by checking if all nodes were processed.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1962</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Arthur B. Kahn</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

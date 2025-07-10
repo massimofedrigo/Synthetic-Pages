@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floyd-Warshall Algorithm | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Floyd-Warshall Algorithm</h2>
+            <p>Finds shortest paths between all pairs of nodes in a weighted graph, handling negative edges (no negative cycles). Uses dynamic programming.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(n³)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(n²)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>Yes</p>
+                    <span class="badge badge-inplace">Yes</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>The <b>Floyd-Warshall algorithm</b> computes the shortest paths between all pairs of vertices in a weighted graph. It works with both directed and undirected graphs and can handle edges with negative weights, provided there are no negative cycles. The algorithm is especially useful for dense graphs where the number of edges is high.</p><p>It employs a dynamic programming approach, building up solutions incrementally. The core idea is to consider each vertex as an intermediate node and update the shortest paths between all pairs using this intermediate node. This process is repeated for all vertices, resulting in a matrix of shortest-path distances.</p><p>The algorithm uses a distance matrix to store intermediate results. Initially, this matrix mirrors the graph's adjacency matrix. For each iteration, it checks if the path from vertex <i>i</i> to vertex <i>j</i> through vertex <i>k</i> is shorter than the currently known path, updating the matrix accordingly.</p><p>Applications include traffic network optimization, transitive closure computation, and detecting negative cycles. A limitation is its cubic time complexity, making it less efficient for large graphs compared to Dijkstra's or Bellman-Ford for single-source problems.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(n³)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(n³)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(n³)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(n²)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>floyd_warshall_algorithm.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <limits.h>
+
+void floydWarshall(int **graph, int n) {
+    int dist[n][n], i, j, k;
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            dist[i][j] = graph[i][j];
+    for (k = 0; k < n; k++)
+        for (i = 0; i < n; i++)
+            for (j = 0; j < n; j++)
+                if (dist[i][k] + dist[k][j] < dist[i][j] && 
+                    dist[i][k] != INT_MAX && dist[k][j] != INT_MAX)
+                    dist[i][j] = dist[i][k] + dist[k][j];
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>floyd_warshall_algorithm.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <vector>
+using namespace std;
+
+vector<vector<int>> floydWarshall(vector<vector<int>> graph) {
+    int n = graph.size();
+    vector<vector<int>> dist = graph;
+    for (int k = 0; k < n; k++)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                if (dist[i][k] != INT_MAX && dist[k][j] != INT_MAX)
+                    dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+    return dist;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>floyd_warshall_algorithm.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">def floyd_warshall(graph):
+    n = len(graph)
+    dist = [row[:] for row in graph]  # Copy input graph
+    for k in range(n):
+        for i in range(n):
+            for j in range(n):
+                # Update shortest path via vertex k
+                dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
+    return dist</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/shortest path.html">
+                    Shortest Path
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/graph.html">
+                    Graph
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/dynamic programming.html">
+                    Dynamic Programming
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>1. Floyd and Warshall developed the algorithm independently. 2. It can detect negative cycles by checking if any diagonal entry in the distance matrix becomes negative. 3. Originally designed for finding the transitive closure of a relation (Warshall's version).</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1962</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Robert Floyd, Stephen Warshall</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

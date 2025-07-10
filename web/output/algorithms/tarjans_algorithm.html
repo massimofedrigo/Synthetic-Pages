@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjan'S Algorithm | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Tarjan'S Algorithm</h2>
+            <p>An algorithm for finding strongly connected components (SCCs) in a directed graph using depth-first search and low-link values.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(|V| + |E|)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(|V|)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>Tarjan's Algorithm identifies strongly connected components (SCCs) in a directed graph. An SCC is a maximal subgraph where every vertex is reachable from every other vertex. The algorithm uses depth-first search (DFS) to traverse the graph while maintaining a stack of visited nodes and tracking two key values for each vertex: the discovery time (index) and the lowest reachable ancestor (low-link).</p><p>During traversal, vertices are pushed onto a stack as they're discovered. For each neighbor, if unvisited, DFS recurses; if already on the stack, the current vertex's low-link is updated. After exploring all neighbors, if a vertex's index equals its low-link, it becomes the root of an SCC. All vertices above it on the stack are popped and recorded as part of that SCC.</p><p>The algorithm efficiently computes SCCs in linear time relative to vertices (|V|) and edges (|E|). Its space complexity is dominated by the stack and auxiliary arrays. This method is foundational for solving problems involving dependency resolution, cycle detection, and graph condensation in compilers and network analysis.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(|V| + |E|)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(|V| + |E|)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(|V| + |E|)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(|V|)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>tarjans_algorithm.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+#define MAX_NODES 100
+
+typedef struct {
+    int top;
+    int items[MAX_NODES];
+} Stack;
+
+void push(Stack *s, int v) {
+    s->items[++s->top] = v;
+}
+
+int pop(Stack *s) {
+    return s->items[s->top--];
+}
+
+int min(int a, int b) {
+    return (a < b) ? a : b;
+}
+
+void tarjan(int graph[MAX_NODES][MAX_NODES], int n, int *scc_count, int sccs[MAX_NODES][MAX_NODES]) {
+    int index_counter = 0;
+    Stack stk = { .top = -1 };
+    int index[MAX_NODES], low_link[MAX_NODES], on_stack[MAX_NODES];
+    
+    // Initialize arrays
+    for (int i = 0; i < n; i++) {
+        index[i] = -1;
+        on_stack[i] = 0;
+        sccs[i][0] = 0; // First element stores size
+    }
+    
+    // Recursive DFS closure using iterative approach
+    for (int i = 0; i < n; i++) {
+        if (index[i] != -1) continue;
+        
+        Stack dfs_stack = { .top = -1 };
+        push(&dfs_stack, i);
+        
+        while (dfs_stack.top != -1) {
+            int node = dfs_stack.items[dfs_stack.top];
+            
+            if (index[node] == -1) {
+                index[node] = index_counter;
+                low_link[node] = index_counter;
+                index_counter++;
+                push(&stk, node);
+                on_stack[node] = 1;
+            }
+            
+            int processed = 1;
+            for (int neighbor = 0; neighbor < n; neighbor++) {
+                if (graph[node][neighbor]) {
+                    if (index[neighbor] == -1) {
+                        push(&dfs_stack, neighbor);
+                        processed = 0;
+                        break; // Simulate recursion
+                    } else if (on_stack[neighbor]) {
+                        low_link[node] = min(low_link[node], index[neighbor]);
+                    }
+                }
+            }
+            
+            if (processed) {
+                dfs_stack.top--; // Pop after processing
+                
+                if (low_link[node] == index[node]) { // Found SCC
+                    int scc_index = (*scc_count)++;
+                    int scc_size = 0;
+                    int w;
+                    do {
+                        w = pop(&stk);
+                        on_stack[w] = 0;
+                        sccs[scc_index][++scc_size] = w;
+                    } while (w != node);
+                    sccs[scc_index][0] = scc_size; // Store size in index 0
+                }
+                
+                // Propagate low_link to parent (if exists)
+                if (dfs_stack.top != -1) {
+                    int parent = dfs_stack.items[dfs_stack.top];
+                    low_link[parent] = min(low_link[parent], low_link[node]);
+                }
+            }
+        }
+    }
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>tarjans_algorithm.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <iostream>
+#include <vector>
+#include <stack>
+#include <map>
+#include <algorithm>
+#include <climits>
+using namespace std;
+
+vector<vector<int>> tarjan(map<int, vector<int>>& graph) {
+    int index_counter = 0;
+    stack<int> stk;
+    map<int, int> index, low_link;
+    map<int, bool> on_stack;
+    vector<vector<int>> result;
+    
+    // Initialize tracking structures
+    for (auto& node : graph) {
+        int vertex = node.first;
+        index[vertex] = -1;
+        on_stack[vertex] = false;
+    }
+    
+    // Nested DFS function
+    function<void(int)> dfs = [&](int node) {
+        index[node] = index_counter;
+        low_link[node] = index_counter;
+        index_counter++;
+        stk.push(node);
+        on_stack[node] = true;
+        
+        // Traverse neighbors
+        for (int neighbor : graph[node]) {
+            if (index[neighbor] == -1) {
+                dfs(neighbor);
+                low_link[node] = min(low_link[node], low_link[neighbor]);
+            } else if (on_stack[neighbor]) {
+                low_link[node] = min(low_link[node], index[neighbor]);
+            }
+        }
+        
+        // Found SCC root
+        if (low_link[node] == index[node]) {
+            vector<int> scc;
+            while (true) {
+                int w = stk.top();
+                stk.pop();
+                on_stack[w] = false;
+                scc.push_back(w);
+                if (w == node) break;
+            }
+            result.push_back(scc);
+        }
+    };
+    
+    // Process unvisited nodes
+    for (auto& node : graph) {
+        int vertex = node.first;
+        if (index[vertex] == -1) {
+            dfs(vertex);
+        }
+    }
+    
+    return result;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>tarjans_algorithm.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">def tarjan(graph):
+    """
+    Find Strongly Connected Components (SCCs) using Tarjan's algorithm.
+    
+    Args:
+        graph: Adjacency list representing the directed graph.
+        
+    Returns:
+        List of SCCs, each SCC is a list of vertices.
+    """
+    index_counter = 0
+    index = {}
+    low_link = {}
+    on_stack = {}
+    stack = []
+    result = []
+    
+    # Initialize tracking structures
+    for node in graph:
+        index[node] = -1
+        on_stack[node] = False
+    
+    def dfs(node):
+        nonlocal index_counter
+        index[node] = index_counter
+        low_link[node] = index_counter
+        index_counter += 1
+        stack.append(node)
+        on_stack[node] = True
+        
+        # Visit all neighbors
+        for neighbor in graph.get(node, []):
+            if index[neighbor] == -1:  # Unvisited
+                dfs(neighbor)
+                low_link[node] = min(low_link[node], low_link[neighbor])
+            elif on_stack[neighbor]:  # Back edge to stack
+                low_link[node] = min(low_link[node], index[neighbor])
+        
+        # If node is root of SCC
+        if low_link[node] == index[node]:
+            scc = []
+            while True:
+                w = stack.pop()
+                on_stack[w] = False
+                scc.append(w)
+                if w == node:
+                    break
+            result.append(scc)
+    
+    # Start DFS for unvisited nodes
+    for node in graph:
+        if index[node] == -1:
+            dfs(node)
+            
+    return result</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/graph.html">
+                    Graph
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/depth-first search.html">
+                    Depth-First Search
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/strongly connected components.html">
+                    Strongly Connected Components
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>Won the Turing Award in 1986 for this and other graph algorithms. Originally used to optimize FORTRAN code compilation. Inspired Kosaraju's algorithm but uses a single DFS pass.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1972</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Robert Tarjan</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A* Search Algorithm | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>A* Search Algorithm</h2>
+            <p>A heuristic-based pathfinding algorithm that efficiently finds the shortest path between nodes in a graph.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(b^d)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(b^d)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>The A* Search Algorithm is a widely used pathfinding and graph traversal method that combines the strengths of Dijkstra's algorithm and greedy best-first search. It uses a heuristic function to estimate the cost from the current node to the goal, allowing it to prioritize nodes that are more likely to lead to the optimal path. This heuristic must be admissible (never overestimating the true cost) to guarantee optimality.</p><p>The algorithm maintains two sets: an open set of nodes to explore and a closed set of already evaluated nodes. At each step, it selects the node with the lowest total cost (sum of the path cost so far and the heuristic estimate) from the open set. If the selected node is the goal, the algorithm reconstructs and returns the path. Otherwise, it expands the node by evaluating its neighbors.</p><p>A* is optimal when the heuristic is consistent (or monotonic), ensuring that the first time a node is reached, it is via the shortest path. Its efficiency depends heavily on the quality of the heuristic; a well-designed heuristic can drastically reduce the number of nodes explored compared to uninformed algorithms like Dijkstra's.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(b^d)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(b^d)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(b^d)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(b^d)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>a_star_search_algorithm.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+typedef struct {
+    int x, y;
+    int f, g, h;
+} Node;
+
+Node* create_node(int x, int y, int g, int h) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    node->x = x;
+    node->y = y;
+    node->g = g;
+    node->h = h;
+    node->f = g + h;
+    return node;
+}
+
+// Simplified A* implementation for grid-based pathfinding
+// Note: Full implementation requires priority queue and neighbor generation logic
+void astar(int start_x, int start_y, int goal_x, int goal_y) {
+    Node* start = create_node(start_x, start_y, 0, 0);
+    start->h = abs(start_x - goal_x) + abs(start_y - goal_y);  // Manhattan heuristic
+    start->f = start->g + start->h;
+    
+    // Implementation of open/closed lists and path reconstruction
+    // would require additional data structures (e.g., priority queue, hash tables)
+    free(start);
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>a_star_search_algorithm.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <queue>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+
+typedef pair<int, pair<int, int>> Node;  // (f_score, (x, y))
+
+vector<pair<int, int>> astar(pair<int, int> start, pair<int, int> goal, 
+                            vector<pair<int, int>> (*neighbors)(pair<int, int>), 
+                            int (*heuristic)(pair<int, int>, pair<int, int>)) {
+    priority_queue<Node, vector<Node>, greater<Node>> open_set;
+    open_set.push({0, start});
+    
+    unordered_map<pair<int, int>, pair<int, int>> came_from;
+    unordered_map<pair<int, int>, int> g_score;
+    g_score[start] = 0;
+    
+    while (!open_set.empty()) {
+        auto current = open_set.top().second;
+        open_set.pop();
+        
+        if (current == goal) {
+            vector<pair<int, int>> path;
+            while (came_from.find(current) != came_from.end()) {
+                path.push_back(current);
+                current = came_from[current];
+            }
+            path.push_back(start);
+            reverse(path.begin(), path.end());
+            return path;
+        }
+        
+        for (auto neighbor : neighbors(current)) {
+            int tentative_g = g_score[current] + 1;
+            if (g_score.find(neighbor) == g_score.end() || tentative_g < g_score[neighbor]) {
+                came_from[neighbor] = current;
+                g_score[neighbor] = tentative_g;
+                int f_score = tentative_g + heuristic(neighbor, goal);
+                open_set.push({f_score, neighbor});
+            }
+        }
+    }
+    return {};  // No path found
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>a_star_search_algorithm.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">from heapq import heappush, heappop
+
+def astar(start, goal, neighbors_fn, heuristic_fn):
+    open_set = []
+    heappush(open_set, (0, start))
+    came_from = {}
+    g_score = {start: 0}
+    
+    while open_set:
+        current = heappop(open_set)[1]
+        
+        if current == goal:
+            path = []
+            while current in came_from:
+                path.append(current)
+                current = came_from[current]
+            path.append(start)
+            return path[::-1]
+        
+        for neighbor in neighbors_fn(current):
+            tentative_g = g_score[current] + 1  # Assuming uniform edge cost
+            if neighbor not in g_score or tentative_g < g_score[neighbor]:
+                came_from[neighbor] = current
+                g_score[neighbor] = tentative_g
+                f_score = tentative_g + heuristic_fn(neighbor, goal)
+                heappush(open_set, (f_score, neighbor))
+    
+    return None  # No path found</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/pathfinding.html">
+                    Pathfinding
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/graph traversal.html">
+                    Graph Traversal
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/heuristic search.html">
+                    Heuristic Search
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>A* is commonly used in video games for NPC pathfinding. The Mars rovers used a variant of A* for autonomous navigation. The name 'A*' comes from its use of a heuristic (denoted by '*') to improve performance over basic algorithms.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1968</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Peter Hart, Nils Nilsson, Bertram Raphael</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

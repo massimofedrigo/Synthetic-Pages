@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Nearest Neighbors | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>K-Nearest Neighbors</h2>
+            <p>A simple, instance-based learning algorithm that classifies data points based on majority vote of nearest neighbors.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(n*d)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(n*d)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Easy</p>
+                    <span class="badge badge-difficulty">★★☆☆☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>K-Nearest Neighbors (KNN) is a non-parametric, lazy learning algorithm used for classification and regression. Unlike other algorithms, KNN does not build an explicit model during training but stores the entire dataset, deferring computation to the prediction phase.</p><p>During inference, the algorithm calculates the distance (e.g., Euclidean or Manhattan) between the query point and all training samples. It then selects the k closest neighbors and assigns a class (for classification) or value (for regression) based on majority vote or averaging.</p><p>KNN's performance depends heavily on the choice of k and the distance metric. Smaller k values may lead to overfitting, while larger values increase computational cost and may introduce noise. Feature scaling is often critical to ensure balanced distance calculations.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(n*d)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(n*d)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(n*d)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(n*d)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>k_nearest_neighbors.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+
+typedef struct {
+    double *data;
+    int label;
+} DataPoint;
+
+typedef struct {
+    int k;
+    DataPoint *train_data;
+    int train_size;
+    int features;
+} KNN;
+
+KNN* knn_init(int k) {
+    KNN *knn = malloc(sizeof(KNN));
+    knn->k = k;
+    return knn;
+}
+
+void knn_fit(KNN *knn, double **X, int *y, int n, int f) {
+    knn->train_data = malloc(n * sizeof(DataPoint));
+    knn->train_size = n;
+    knn->features = f;
+    for (int i=0; i<n; ++i) {
+        knn->train_data[i].data = malloc(f * sizeof(double));
+        for (int j=0; j<f; ++j)
+            knn->train_data[i].data[j] = X[i][j];
+        knn->train_data[i].label = y[i];
+    }
+}
+
+int knn_predict(KNN *knn, double *x) {
+    double *dists = malloc(knn->train_size * sizeof(double));
+    int *labels = malloc(knn->train_size * sizeof(int));
+
+    for (int i=0; i<knn->train_size; ++i) {
+        double dist = 0;
+        for (int j=0; j<knn->features; ++j)
+            dist += pow(x[j] - knn->train_data[i].data[j], 2);
+        dists[i] = sqrt(dist);
+        labels[i] = knn->train_data[i].label;
+    }
+
+    // Simple selection sort for k smallest distances
+    for (int i=0; i<knn->k; ++i) {
+        int min_idx = i;
+        for (int j=i+1; j<knn->train_size; ++j)
+            if (dists[j] < dists[min_idx]) min_idx = j;
+        double tmp_dist = dists[i];
+        dists[i] = dists[min_idx];
+        dists[min_idx] = tmp_dist;
+        int tmp_label = labels[i];
+        labels[i] = labels[min_idx];
+        labels[min_idx] = tmp_label;
+    }
+
+    // Count frequency of top k labels
+    int *counts = calloc(10, sizeof(int)); // Assuming <=10 classes
+    for (int i=0; i<knn->k; ++i)
+        counts[labels[i]]++;
+
+    int max_count = 0, prediction = -1;
+    for (int i=0; i<10; ++i) {
+        if (counts[i] > max_count) {
+            max_count = counts[i];
+            prediction = i;
+        }
+    }
+
+    free(dists);
+    free(labels);
+    free(counts);
+    return prediction;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>k_nearest_neighbors.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <vector>
+#include <algorithm>
+#include <cmath>
+#include <map>
+
+using namespace std;
+
+class KNN {
+    int k;
+    vector<vector<double>> X_train;
+    vector<int> y_train;
+
+    double _distance(vector<double>& a, vector<double>& b) {
+        double dist = 0;
+        for (int i=0; i<a.size(); ++i)
+            dist += pow(a[i] - b[i], 2);
+        return sqrt(dist);
+    }
+
+public:
+    KNN(int k=3) : k(k) {}
+
+    void fit(vector<vector<double>> X, vector<int> y) {
+        X_train = X;
+        y_train = y;
+    }
+
+    int predict(vector<double> x) {
+        vector<pair<double, int>> distances;
+        for (int i=0; i<X_train.size(); ++i) {
+            double dist = _distance(x, X_train[i]);
+            distances.emplace_back(dist, y_train[i]);
+        }
+        sort(distances.begin(), distances.end());
+        map<int, int> freq;
+        for (int i=0; i<k; ++i)
+            freq[distances[i].second]++;
+        int max_freq = 0, res = -1;
+        for (auto& [label, count] : freq) {
+            if (count > max_freq) {
+                max_freq = count;
+                res = label;
+            }
+        }
+        return res;
+    }
+};</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>k_nearest_neighbors.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">import numpy as np
+from collections import Counter
+
+class KNN:
+    def __init__(self, k=3):
+        self.k = k
+    
+    def fit(self, X, y):
+        self.X_train = X
+        self.y_train = y
+    
+    def predict(self, X):
+        preds = [self._predict(x) for x in X]
+        return np.array(preds)
+    
+    def _predict(self, x):
+        # Compute Euclidean distances
+        distances = [np.sqrt(np.sum((x - x_train)**2)) for x_train in self.X_train]
+        # Get k nearest indices
+        k_indices = np.argsort(distances)[:self.k]
+        # Majority vote
+        k_labels = [self.y_train[i] for i in k_indices]
+        return Counter(k_labels).most_common(1)[0][0]</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/classification.html">
+                    Classification
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/regression.html">
+                    Regression
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/supervised learning.html">
+                    Supervised Learning
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>KNN is used in recommendation systems for similarity-based suggestions. Despite its simplicity, it suffers from the 'curse of dimensionality' in high-dimensional spaces. It is called 'lazy' because it does no training beyond memorizing data.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1951</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Evelyn Fix and Joseph Hodges</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

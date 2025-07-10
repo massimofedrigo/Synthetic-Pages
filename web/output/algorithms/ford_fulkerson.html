@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford-Fulkerson Algorithm | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Ford-Fulkerson Algorithm</h2>
+            <p>A graph algorithm to compute the maximum flow in a flow network by iteratively finding augmenting paths and updating residual capacities.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(E * F)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(V + E)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>The <b>Ford-Fulkerson Algorithm</b> is a fundamental method for computing the maximum flow in a flow network. It operates by iteratively discovering augmenting paths from the source to the sink in the residual graph, which represent additional flow that can be routed through the network.</p><p>The algorithm maintains a residual graph to track remaining capacities and reverse edges that allow undoing previous flow allocations. Each augmenting path increases the total flow by the maximum possible amount along that path, updating both forward and residual edges.</p><p>Termination occurs when no more augmenting paths exist, at which point the flow is maximized. The algorithm's correctness relies on the Max-Flow Min-Cut Theorem, which links the maximum flow value to the minimum capacity of a source-sink cut.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(E * F)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(E * F)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(E * F)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(V + E)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>ford_fulkerson.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <limits.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_NODES 100
+
+bool bfs(int graph[MAX_NODES][MAX_NODES], int s, int t, int parent[], int n) {
+    bool visited[MAX_NODES] = {false};
+    int queue[MAX_NODES], front = 0, rear = 0;
+    queue[rear++] = s;
+    visited[s] = true;
+    parent[s] = -1;
+    while (front < rear) {
+        int u = queue[front++];
+        for (int v = 0; v < n; v++) {
+            if (!visited[v] && graph[u][v] > 0) {
+                queue[rear++] = v;
+                parent[v] = u;
+                visited[v] = true;
+                if (v == t) return true;
+            }
+        }
+    }
+    return false;
+}
+
+int fordFulkerson(int graph[MAX_NODES][MAX_NODES], int source, int sink, int n) {
+    int parent[MAX_NODES];
+    int max_flow = 0;
+    while (bfs(graph, source, sink, parent, n)) {
+        int path_flow = INT_MAX;
+        for (int v = sink; v != source; v = parent[v]) {
+            int u = parent[v];
+            if (graph[u][v] < path_flow)
+                path_flow = graph[u][v];
+        }
+        for (int v = sink; v != source; v = parent[v]) {
+            int u = parent[v];
+            graph[u][v] -= path_flow;
+            graph[v][u] += path_flow;
+        }
+        max_flow += path_flow;
+    }
+    return max_flow;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>ford_fulkerson.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+using namespace std;
+
+bool bfs(vector<vector<int>>& graph, int s, int t, vector<int>& parent) {
+    vector<bool> visited(graph.size(), false);
+    queue<int> q;
+    q.push(s);
+    visited[s] = true;
+    parent[s] = -1;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v = 0; v < graph.size(); v++) {
+            if (!visited[v] && graph[u][v] > 0) {
+                q.push(v);
+                parent[v] = u;
+                visited[v] = true;
+                if (v == t) return true;
+            }
+        }
+    }
+    return false;
+}
+
+int fordFulkerson(vector<vector<int>> graph, int source, int sink) {
+    vector<int> parent(graph.size());
+    int max_flow = 0;
+    while (bfs(graph, source, sink, parent)) {
+        int path_flow = INT_MAX;
+        for (int v = sink; v != source; v = parent[v]) {
+            int u = parent[v];
+            path_flow = min(path_flow, graph[u][v]);
+        }
+        for (int v = sink; v != source; v = parent[v]) {
+            int u = parent[v];
+            graph[u][v] -= path_flow;
+            graph[v][u] += path_flow;
+        }
+        max_flow += path_flow;
+    }
+    return max_flow;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>ford_fulkerson.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">from collections import deque
+
+def bfs(graph, s, t, parent):
+    visited = [False] * len(graph)
+    queue = deque()
+    queue.append(s)
+    visited[s] = True
+    while queue:
+        u = queue.popleft()
+        for v, capacity in enumerate(graph[u]):
+            if not visited[v] and capacity > 0:
+                queue.append(v)
+                visited[v] = True
+                parent[v] = u
+                if v == t:
+                    return True
+    return False
+
+def ford_fulkerson(graph, source, sink):
+    parent = [-1] * len(graph)
+    max_flow = 0
+    while bfs(graph, source, sink, parent):
+        path_flow = float('inf')
+        v = sink
+        while v != source:
+            u = parent[v]
+            path_flow = min(path_flow, graph[u][v])
+            v = u
+        v = sink
+        while v != source:
+            u = parent[v]
+            graph[u][v] -= path_flow
+            graph[v][u] += path_flow
+            v = u
+        max_flow += path_flow
+    return max_flow</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/graph algorithms.html">
+                    Graph Algorithms
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/network flow.html">
+                    Network Flow
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/max-flow problem.html">
+                    Max-Flow Problem
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>1. The algorithm may not terminate for networks with irrational edge capacities. 2. It was one of the first algorithms to solve the max-flow problem, inspiring numerous optimizations. 3. The name combines both inventors, though they published the method jointly.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1956</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Lester Ford Jr. and Delbert Fulkerson</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

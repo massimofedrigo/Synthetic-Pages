@@ -1,0 +1,23 @@
+2025-07-04 17:21:09 | INFO     | AppLogger | OpenRouter API key successfully loaded from environment variables.
+2025-07-04 17:21:09 | INFO     | AppLogger | Application started.
+2025-07-04 17:21:09 | INFO     | AppLogger | Backup created at db/algo_wiki.db/backup_20250704_172109.db.
+2025-07-04 17:21:09 | INFO     | AppLogger | Scheduler started.
+2025-07-04 17:21:09 | INFO     | AppLogger | Cycle 0 started.
+2025-07-04 17:21:09 | INFO     | AppLogger | Generating website.
+2025-07-04 17:21:09 | INFO     | AppLogger | Removing directory: /Users/massimo/GitHub/AlgoWiki/web/output
+2025-07-04 17:21:09 | INFO     | AppLogger | Next tasks: [{'type': 'new_algorithm', 'topic': 'machine learning', 'priority': 1}, {'type': 'new_algorithm', 'topic': 'quantum computing', 'priority': 1}, {'type': 'new_algorithm', 'topic': 'blockchain', 'priority': 1}].
+2025-07-04 17:21:09 | INFO     | AppLogger | Copied static assets from /Users/massimo/GitHub/AlgoWiki/web/assets to /Users/massimo/GitHub/AlgoWiki/web/output/assets
+2025-07-04 17:21:09 | INFO     | AppLogger | Loaded 5 popular algorithms
+2025-07-04 17:21:09 | INFO     | AppLogger | Connected to database: /Users/massimo/GitHub/AlgoWiki/db/algo_wiki.db
+2025-07-04 17:21:09 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/merge_sort.html
+2025-07-04 17:21:09 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/bubble_sort.html
+2025-07-04 17:21:09 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/quick_sort.html
+2025-07-04 17:21:09 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/binary_search.html
+2025-07-04 17:21:09 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/breadth-first_search.html
+2025-07-04 17:21:09 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/dijkstra's_algorithm.html
+2025-07-04 17:21:09 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/index.html
+2025-07-04 17:21:09 | INFO     | AppLogger | Generated 6 algorithm pages
+2025-07-04 17:21:09 | INFO     | AppLogger | Database connection closed
+2025-07-04 17:21:10 | INFO     | AppLogger | Sitemap generated: /Users/massimo/GitHub/AlgoWiki/web/output/sitemap.xml
+2025-07-04 17:21:10 | INFO     | AppLogger | Website generation completed successfully.
+2025-07-04 17:21:10 | INFO     | AppLogger | Website generated.

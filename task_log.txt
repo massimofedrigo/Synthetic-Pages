@@ -1,0 +1,63 @@
+Run at 2025-07-04 14:21:40.618548:
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Migliorata pagina ID: 1
+- Migliorata pagina ID: 2
+- Migliorata pagina ID: 3
+- Migliorata pagina ID: 4
+- Migliorata pagina ID: 5
+Run at 2025-07-04 14:45:21.563637:
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Migliorata pagina ID: 1
+- Migliorata pagina ID: 2
+- Migliorata pagina ID: 3
+- Migliorata pagina ID: 4
+- Migliorata pagina ID: 5
+Run at 2025-07-04 14:46:40.719539:
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Migliorata pagina ID: 1
+- Migliorata pagina ID: 2
+- Migliorata pagina ID: 3
+- Migliorata pagina ID: 4
+- Migliorata pagina ID: 5
+Run at 2025-07-04 14:51:32.464775:
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Migliorata pagina ID: 1
+- Migliorata pagina ID: 2
+- Migliorata pagina ID: 3
+- Migliorata pagina ID: 4
+- Migliorata pagina ID: 5
+Run at 2025-07-04 15:00:45.337442:
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Migliorata pagina ID: 1
+- Migliorata pagina ID: 2
+- Migliorata pagina ID: 3
+- Migliorata pagina ID: 4
+- Migliorata pagina ID: 5
+Run at 2025-07-04 15:19:47.306796:
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Migliorata pagina ID: 1
+- Migliorata pagina ID: 2
+- Migliorata pagina ID: 3
+- Migliorata pagina ID: 4
+- Migliorata pagina ID: 5
+Run at 2025-07-04 15:43:14.237420:
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Creato algoritmo: None
+- Migliorata pagina ID: 1
+- Migliorata pagina ID: 2
+- Migliorata pagina ID: 3
+- Migliorata pagina ID: 4
+- Migliorata pagina ID: 5

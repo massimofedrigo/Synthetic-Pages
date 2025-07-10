@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Fourier Transform | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Quantum Fourier Transform</h2>
+            <p>A quantum algorithm that performs the discrete Fourier transform on quantum states, enabling phase estimation and period finding.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(n^2)</p>
+                    <span class="badge badge-time">Slow</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(n)</p>
+                    <span class="badge badge-space">Good</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>Yes</p>
+                    <span class="badge badge-inplace">Yes</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>Yes</p>
+                    <span class="badge badge-stability">Yes</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>The Quantum Fourier Transform (QFT) is a fundamental quantum algorithm that generalizes the classical discrete Fourier transform to operate on quantum amplitudes. It transforms a quantum state into its frequency domain representation by applying phase rotations and controlled operations across qubits.</p><p>QFT forms the core of several important quantum algorithms including Shor's factoring algorithm and quantum phase estimation. It enables efficient analysis of periodic states by revealing hidden patterns in quantum superpositions through interference effects.</p><p>Unlike classical FFT which requires O(N log N) operations for N data points, QFT operates on n qubits (representing N=2^n states) with O(n^2) gate operations. This exponential speedup comes from quantum parallelism but requires careful management of quantum entanglement during the transformation.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(n)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(n^2)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(n^2)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(n)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>quantum_fourier_transform.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <complex.h>
+#include <math.h>
+
+// Quantum Fourier Transform matrix generator
+void qft_matrix(int n, complex double* matrix) {
+    /**
+     * Fills pre-allocated matrix with QFT coefficients
+     * 
+     * @param n Number of qubits
+     * @param matrix Output matrix (size 2^n x 2^n)
+     */
+    int N = 1 << n; // Total states: 2^n
+    double norm = 1.0 / sqrt(N);
+    
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            // Compute phase angle
+            double angle = 2 * M_PI * i * j / N;
+            // Fill matrix element [i][j]
+            matrix[i * N + j] = norm * (cos(angle) + sin(angle)*I);
+        }
+    }
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>quantum_fourier_transform.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <qpp.h>
+using namespace qpp;
+
+// Quantum Fourier Transform implementation
+cmat qft_matrix(unsigned n_qubits) {
+    /**
+     * Constructs QFT matrix for n qubits
+     * 
+     * @param n_qubits Number of qubits
+     * @return Unitary matrix representing QFT
+     */
+    idx N = 1 << n_qubits; // Dimension 2^n
+    cmat U(N, N);
+    
+    // Construct QFT matrix elements
+    for (idx i = 0; i < N; ++i) {
+        for (idx j = 0; j < N; ++j) {
+            // Matrix element: ω^{i*j} / sqrt(N)
+            U(i, j) = std::exp(2.0i * pi * static_cast<double>(i * j) / N) 
+                       / std::sqrt(N);
+        }
+    }
+    return U;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>quantum_fourier_transform.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">import numpy as np
+from qiskit import QuantumCircuit
+
+def qft_circuit(n_qubits):
+    """
+    Generates Quantum Fourier Transform circuit for n qubits
+    
+    Args:
+        n_qubits: Number of qubits
+    
+    Returns:
+        QuantumCircuit implementing QFT
+    """
+    qc = QuantumCircuit(n_qubits)
+    
+    # Apply QFT in reverse qubit order
+    for target in range(n_qubits-1, -1, -1):
+        # Apply Hadamard to target qubit
+        qc.h(target)
+        
+        # Apply controlled rotations with decreasing angle
+        for control in range(target-1, -1, -1):
+            angle = np.pi / (2 ** (target - control))
+            qc.cp(angle, control, target)
+    
+    # Apply SWAP gates to reverse qubit order
+    for i in range(n_qubits//2):
+        qc.swap(i, n_qubits-1-i)
+        
+    return qc</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/quantum algorithms.html">
+                    Quantum Algorithms
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/signal processing.html">
+                    Signal Processing
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/linear algebra.html">
+                    Linear Algebra
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>QFT is exponentially faster than classical FFT but cannot directly output the full transform due to quantum measurement constraints. The inverse QFT is crucial for extracting periodicity information in Shor's algorithm. QFT circuits primarily use Hadamard and controlled-phase gates.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1994</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Don Coppersmith</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

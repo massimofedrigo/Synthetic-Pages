@@ -1,0 +1,17 @@
+2025-07-04 17:27:26 | INFO     | AppLogger | Backup created at db/algo_wiki.db/backup_20250704_172726.db.
+2025-07-04 17:27:26 | INFO     | AppLogger | Removing directory: /Users/massimo/GitHub/AlgoWiki/web/output
+2025-07-04 17:27:26 | ERROR    | AppLogger | Error in main loop: [Errno 2] No such file or directory: '/Users/massimo/GitHub/AlgoWiki/logs/agents/content_agent.py_20250704_172726.log'
+2025-07-04 17:27:26 | INFO     | AppLogger | Copied static assets from /Users/massimo/GitHub/AlgoWiki/web/assets to /Users/massimo/GitHub/AlgoWiki/web/output/assets
+2025-07-04 17:27:26 | INFO     | AppLogger | Loaded 5 popular algorithms
+2025-07-04 17:27:26 | INFO     | AppLogger | Connected to database: /Users/massimo/GitHub/AlgoWiki/db/algo_wiki.db
+2025-07-04 17:27:26 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/merge_sort.html
+2025-07-04 17:27:26 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/bubble_sort.html
+2025-07-04 17:27:26 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/quick_sort.html
+2025-07-04 17:27:26 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/binary_search.html
+2025-07-04 17:27:26 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/breadth-first_search.html
+2025-07-04 17:27:26 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/dijkstra's_algorithm.html
+2025-07-04 17:27:26 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/index.html
+2025-07-04 17:27:26 | INFO     | AppLogger | Generated 6 algorithm pages
+2025-07-04 17:27:26 | INFO     | AppLogger | Database connection closed
+2025-07-04 17:27:26 | INFO     | AppLogger | Sitemap generated: /Users/massimo/GitHub/AlgoWiki/web/output/sitemap.xml
+2025-07-04 17:27:26 | INFO     | AppLogger | Website generation completed successfully.

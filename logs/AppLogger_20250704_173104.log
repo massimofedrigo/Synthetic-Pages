@@ -1,0 +1,16 @@
+2025-07-04 17:31:04 | INFO     | AppLogger | Backup created at db/algo_wiki.db/backup_20250704_173104.db.
+2025-07-04 17:31:04 | INFO     | AppLogger | Removing directory: /Users/massimo/GitHub/AlgoWiki/web/output
+2025-07-04 17:31:04 | INFO     | AppLogger | Copied static assets from /Users/massimo/GitHub/AlgoWiki/web/assets to /Users/massimo/GitHub/AlgoWiki/web/output/assets
+2025-07-04 17:31:04 | INFO     | AppLogger | Loaded 5 popular algorithms
+2025-07-04 17:31:04 | INFO     | AppLogger | Connected to database: /Users/massimo/GitHub/AlgoWiki/db/algo_wiki.db
+2025-07-04 17:31:04 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/merge_sort.html
+2025-07-04 17:31:04 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/bubble_sort.html
+2025-07-04 17:31:04 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/quick_sort.html
+2025-07-04 17:31:04 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/binary_search.html
+2025-07-04 17:31:04 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/breadth-first_search.html
+2025-07-04 17:31:04 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/algorithms/dijkstra's_algorithm.html
+2025-07-04 17:31:04 | INFO     | AppLogger | Rendered template: /Users/massimo/GitHub/AlgoWiki/web/output/index.html
+2025-07-04 17:31:04 | INFO     | AppLogger | Generated 6 algorithm pages
+2025-07-04 17:31:04 | INFO     | AppLogger | Database connection closed
+2025-07-04 17:31:04 | INFO     | AppLogger | Sitemap generated: /Users/massimo/GitHub/AlgoWiki/web/output/sitemap.xml
+2025-07-04 17:31:04 | INFO     | AppLogger | Website generation completed successfully.

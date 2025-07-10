@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prim'S Algorithm | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Prim'S Algorithm</h2>
+            <p>A greedy algorithm that finds a minimum spanning tree for a weighted undirected graph. It constructs the tree by iteratively adding the cheapest edge connecting a vertex in the tree to one outside it.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(|E| log |V|)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(|V|)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>Prim's Algorithm is a fundamental greedy method for computing the Minimum Spanning Tree (MST) of a connected, undirected graph with weighted edges. The MST connects all vertices in the graph using the subset of edges that minimizes the total edge weight while avoiding cycles. The algorithm starts from an arbitrary root vertex and incrementally grows the MST by adding the cheapest edge that connects a vertex in the MST to a vertex outside it.</p><p>At each iteration, the algorithm maintains a priority queue (min-heap) to track the minimum-weight edge connecting unexplored vertices to the current MST. The vertex with the smallest edge weight is extracted from the queue, added to the MST, and its adjacent edges are processed to update the queue. This greedy choice ensures locally optimal decisions lead to a globally optimal solution.</p><p>Key data structures include a priority queue for efficient edge selection, an array to track minimum edge weights to each vertex, and a boolean array to mark visited vertices. The algorithm terminates when all vertices are included in the MST, resulting in a tree with exactly |V|-1 edges.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(|E| + |V| log |V|)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(|E| log |V|)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(|E| log |V|)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(|V|)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>prims_algorithm.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+
+#define MAX_VERTICES 100
+
+typedef struct {
+    int u;
+    int v;
+    int weight;
+} Edge;
+
+typedef struct {
+    int vertex;
+    int weight;
+} EdgeData;
+
+typedef struct {
+    int key;
+    int vertex;
+} HeapNode;
+
+void min_heapify(HeapNode heap[], int size, int i) {
+    int smallest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+    if (left < size && heap[left].key < heap[smallest].key)
+        smallest = left;
+    if (right < size && heap[right].key < heap[smallest].key)
+        smallest = right;
+    if (smallest != i) {
+        HeapNode temp = heap[i];
+        heap[i] = heap[smallest];
+        heap[smallest] = temp;
+        min_heapify(heap, size, smallest);
+    }
+}
+
+HeapNode extract_min(HeapNode heap[], int *size) {
+    HeapNode min_node = heap[0];
+    heap[0] = heap[*size - 1];
+    (*size)--;
+    min_heapify(heap, *size, 0);
+    return min_node;
+}
+
+void decrease_key(HeapNode heap[], int size, int vertex, int key) {
+    int i = 0;
+    for (; i < size; i++) {
+        if (heap[i].vertex == vertex) {
+            heap[i].key = key;
+            break;
+        }
+    }
+    while (i > 0 && heap[(i-1)/2].key > heap[i].key) {
+        HeapNode temp = heap[i];
+        heap[i] = heap[(i-1)/2];
+        heap[(i-1)/2] = temp;
+        i = (i-1)/2;
+    }
+}
+
+Edge* prims_algorithm(EdgeData graph[][MAX_VERTICES], int n, int start, int *mst_size) {
+    int parent[MAX_VERTICES];
+    int key[MAX_VERTICES];
+    int in_mst[MAX_VERTICES] = {0};
+    HeapNode heap[MAX_VERTICES];
+    int heap_size = n;
+    Edge *mst_edges = malloc((n - 1) * sizeof(Edge));
+    *mst_size = 0;
+
+    for (int i = 0; i < n; i++) {
+        key[i] = INT_MAX;
+        heap[i].key = INT_MAX;
+        heap[i].vertex = i;
+    }
+
+    key[start] = 0;
+    heap[start].key = 0;
+    parent[start] = -1;
+
+    while (heap_size > 0) {
+        HeapNode min_node = extract_min(heap, &heap_size);
+        int u = min_node.vertex;
+        in_mst[u] = 1;
+
+        if (u != start) {
+            mst_edges[*mst_size].u = parent[u];
+            mst_edges[*mst_size].v = u;
+            mst_edges[*mst_size].weight = key[u];
+            (*mst_size)++;
+        }
+
+        for (int v = 0; v < n; v++) {
+            int weight = graph[u][v].weight;
+            if (graph[u][v].weight != 0 && !in_mst[v] && weight < key[v]) {
+                parent[v] = u;
+                key[v] = weight;
+                decrease_key(heap, heap_size, v, weight);
+            }
+        }
+    }
+    return mst_edges;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>prims_algorithm.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+#include <utility>
+using namespace std;
+
+typedef pair<int, int> pii; // (weight, vertex)
+
+typedef struct {
+    int u;
+    int v;
+    int weight;
+} Edge;
+
+vector<Edge> prims_algorithm(vector<vector<pii>>& graph, int start) {
+    int n = graph.size();
+    vector<Edge> mst_edges;
+    vector<bool> visited(n, false);
+    vector<int> min_weight(n, INT_MAX);
+    priority_queue<pii, vector<pii>, greater<pii>> pq;
+
+    min_weight[start] = 0;
+    pq.push({0, start});
+
+    while (!pq.empty()) {
+        int u = pq.top().second;
+        pq.pop();
+        
+        if (visited[u]) continue;
+        visited[u] = true;
+        
+        for (auto &edge : graph[u]) {
+            int v = edge.first;
+            int weight = edge.second;
+            if (!visited[v] && weight < min_weight[v]) {
+                min_weight[v] = weight;
+                pq.push({weight, v});
+                mst_edges.push_back({u, v, weight});
+            }
+        }
+    }
+    return mst_edges;
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>prims_algorithm.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">import heapq
+
+def prims_algorithm(graph, start):
+    """
+    Compute Minimum Spanning Tree (MST) using Prim's algorithm.
+    
+    Args:
+        graph: Adjacency list representation of the graph as a dictionary.
+              Format: {vertex: [(neighbor, weight), ...]}
+        start: Starting vertex for MST construction.
+    
+    Returns:
+        List of edges in the MST as tuples (u, v, weight).
+    """
+    mst_edges = []  # Stores edges of the MST
+    visited = set([start])
+    edges = [(weight, start, neighbor) for neighbor, weight in graph[start]]
+    heapq.heapify(edges)
+    
+    while edges:
+        weight, u, v = heapq.heappop(edges)
+        if v not in visited:
+            visited.add(v)
+            mst_edges.append((u, v, weight))
+            for neighbor, w in graph[v]:
+                if neighbor not in visited:
+                    heapq.heappush(edges, (w, v, neighbor))
+    return mst_edges</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/greedy.html">
+                    Greedy
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/graph.html">
+                    Graph
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/minimum spanning tree.html">
+                    Minimum Spanning Tree
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>Prim's algorithm was initially developed in 1930 by Vojtěch Jarník but is commonly attributed to Robert Prim who rediscovered it in 1957. It is conceptually similar to Dijkstra's algorithm but builds a minimum spanning tree instead of computing shortest paths. The algorithm is used in network design applications like laying electrical wiring across cities or optimizing internet routing paths.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1957</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Robert C. Prim</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

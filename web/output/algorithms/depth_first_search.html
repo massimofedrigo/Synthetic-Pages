@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depth-First Search | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Depth-First Search</h2>
+            <p>A graph traversal algorithm that explores as far as possible along each branch before backtracking. Used for pathfinding, cycle detection, and topological sorting.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(V + E)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(V)</p>
+                    <span class="badge badge-space">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>No</p>
+                    <span class="badge badge-inplace">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Easy</p>
+                    <span class="badge badge-difficulty">★★☆☆☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>Depth-First Search (DFS) is a fundamental algorithm for traversing or searching graph data structures. It starts at a selected node (root) and explores as far as possible along each branch before backtracking. This strategy prioritizes depth over breadth, making it suitable for tasks requiring deep exploration like pathfinding or cycle detection.</p><p>The algorithm uses a stack (either implicitly via recursion or explicitly) to manage nodes during traversal. It marks visited nodes to avoid reprocessing, ensuring each node is processed exactly once. For disconnected graphs, DFS must be initiated from each unvisited node to cover all components.</p><p>DFS forms the basis for many advanced graph algorithms. Its variants include applications in topological sorting (for directed acyclic graphs), identifying strongly connected components (using Kosaraju's algorithm), and solving puzzles/mazes. The iterative implementation avoids recursion depth limitations and is preferred for large graphs.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(V + E)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(V + E)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(V + E)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(V)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>depth_first_search.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">/* Iterative DFS for undirected graph (adjacency list) */
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_V 100  // Maximum vertices
+
+struct Node {
+    int vertex;
+    struct Node* next;
+};
+
+struct Graph {
+    int numVertices;
+    struct Node** adjLists;  // Array of adjacency lists
+    int* visited;            // Visited array
+};
+
+// Create graph with n vertices
+struct Graph* createGraph(int vertices) {
+    struct Graph* graph = malloc(sizeof(struct Graph));
+    graph->numVertices = vertices;
+    graph->adjLists = malloc(vertices * sizeof(struct Node*));
+    graph->visited = malloc(vertices * sizeof(int));
+    
+    for (int i = 0; i < vertices; i++) {
+        graph->adjLists[i] = NULL;
+        graph->visited[i] = 0;
+    }
+    return graph;
+}
+
+// Add edge (undirected)
+void addEdge(struct Graph* graph, int src, int dest) {
+    // Add edge src->dest
+    struct Node* newNode = malloc(sizeof(struct Node));
+    newNode->vertex = dest;
+    newNode->next = graph->adjLists[src];
+    graph->adjLists[src] = newNode;
+    
+    // Add edge dest->src
+    newNode = malloc(sizeof(struct Node));
+    newNode->vertex = src;
+    newNode->next = graph->adjLists[dest];
+    graph->adjLists[dest] = newNode;
+}
+
+// Iterative DFS
+dfs(struct Graph* graph, int start) {
+    int stack[MAX_V];        // Stack for DFS
+    int top = -1;            // Stack pointer
+    
+    stack[++top] = start;    // Push start node
+    graph->visited[start] = 1;
+    
+    while (top >= 0) {
+        int node = stack[top--];  // Pop node
+        printf("%d ", node);     // Process node
+        
+        // Push unvisited neighbors
+        struct Node* temp = graph->adjLists[node];
+        while (temp) {
+            int adjVertex = temp->vertex;
+            if (!graph->visited[adjVertex]) {
+                graph->visited[adjVertex] = 1;
+                stack[++top] = adjVertex;
+            }
+            temp = temp->next;
+        }
+    }
+}
+
+/* Example usage:
+int main() {
+    struct Graph* graph = createGraph(5);
+    addEdge(graph, 0, 1);
+    addEdge(graph, 0, 2);
+    addEdge(graph, 1, 3);
+    addEdge(graph, 2, 4);
+    
+    dfs(graph, 0);  // Output: 0 2 4 1 3
+    return 0;
+}*/</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>depth_first_search.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">// Iterative DFS for undirected graph (adjacency list)
+#include <iostream>
+#include <vector>
+#include <stack>
+#include <unordered_set>
+
+using namespace std;
+
+vector<int> dfs(vector<vector<int>>& graph, int start) {
+    """
+    Perform iterative DFS traversal on a graph.
+    
+    Args:
+        graph: Adjacency list representation (index = node)
+        start: Starting node for traversal
+    
+    Returns:
+        Vector of nodes in DFS order
+    """
+    unordered_set<int> visited;   // Track visited nodes
+    stack<int> stk;               // Stack for DFS
+    vector<int> result;           // Store traversal order
+    
+    stk.push(start);
+    while (!stk.empty()) {
+        int node = stk.top();
+        stk.pop();
+        
+        if (visited.find(node) == visited.end()) {
+            visited.insert(node);
+            result.push_back(node);
+            // Push unvisited neighbors (reverse order to match recursive DFS)
+            for (auto it = graph[node].rbegin(); it != graph[node].rend(); ++it) {
+                if (visited.find(*it) == visited.end()) {
+                    stk.push(*it);
+                }
+            }
+        }
+    }
+    return result;
+}
+
+/* Example usage:
+int main() {
+    vector<vector<int>> graph = {{1, 2}, {0, 3}, {0, 4}, {1}, {2}};
+    vector<int> traversal = dfs(graph, 0);
+    for (int node : traversal) cout << node << " ";  // Output: 0 2 4 1 3
+    return 0;
+}*/</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>depth_first_search.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python"># Iterative DFS for undirected graph (adjacency list)
+from collections import deque
+
+def dfs(graph, start):
+    """
+    Perform iterative DFS traversal on a graph.
+    
+    Args:
+        graph: Adjacency list representation (dictionary: node -> list of neighbors)
+        start: Starting node for traversal
+    
+    Returns:
+        List of nodes in DFS order
+    """
+    visited = set()          # Track visited nodes
+    stack = deque([start])   # Use stack for DFS (deque as stack)
+    result = []              # Store traversal order
+    
+    while stack:
+        node = stack.pop()   # Pop the last node
+        if node not in visited:
+            visited.add(node)
+            result.append(node)
+            # Push unvisited neighbors to stack (reverse order to match recursive DFS)
+            for neighbor in reversed(graph[node]):
+                if neighbor not in visited:
+                    stack.append(neighbor)
+    return result
+
+# Example usage:
+# graph = {0: [1, 2], 1: [0, 3], 2: [0, 4], 3: [1], 4: [2]}
+# print(dfs(graph, 0))  # Output: [0, 2, 4, 1, 3]</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/search.html">
+                    Search
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/graph traversal.html">
+                    Graph Traversal
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/depth-first.html">
+                    Depth-First
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>DFS was first formalized for maze-solving by French mathematician Charles Pierre Trémaux in the 19th century. The iterative DFS implementation uses an explicit stack to avoid recursion limits. DFS can reconstruct paths by storing parent pointers during traversal.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>1882</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Charles Pierre Trémaux</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

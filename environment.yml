@@ -1,0 +1,20 @@
+name: algo-wiki
+channels:
+  - conda-forge
+  - defaults
+  - bioconda
+dependencies:
+  - python=3.10
+  - pip
+  - pyyaml
+  - jinja2
+  - customtkinter
+  - request
+  - pip:
+    - jinja2
+    - pyyaml
+    - dotenv
+    - db
+    - regex
+    - DatabaseManager
+    - urlparse

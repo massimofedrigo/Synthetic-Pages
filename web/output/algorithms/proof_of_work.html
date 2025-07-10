@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proof Of Work | AlgoWiki</title>
+    <link rel="stylesheet" href="../assets/css/dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h1>Algo<span>Wiki</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Algorithms</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Complexities</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        
+<div class="main-content">
+    <div class="algorithm-card">
+        <div class="card-header">
+            <h2>Proof Of Work</h2>
+            <p>Consensus mechanism requiring computational effort to validate transactions and create new blocks, used in Bitcoin.</p>
+        </div>
+
+        <div class="card-body">
+            <div class="properties-grid">
+                
+                <div class="property-card">
+                    <i class="fas fas fa-clock"></i>
+                    <h3>Time Complexity</h3>
+                    <p>O(2^N)</p>
+                    <span class="badge badge-time">?</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-memory"></i>
+                    <h3>Space Complexity</h3>
+                    <p>O(1)</p>
+                    <span class="badge badge-space">Immediate</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-exchange-alt"></i>
+                    <h3>In-Place</h3>
+                    <p>Yes</p>
+                    <span class="badge badge-inplace">Yes</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-balance-scale"></i>
+                    <h3>Stability</h3>
+                    <p>No</p>
+                    <span class="badge badge-stability">No</span>
+                </div>
+                
+                <div class="property-card">
+                    <i class="fas fas fa-brain"></i>
+                    <h3>Difficulty</h3>
+                    <p>Hard</p>
+                    <span class="badge badge-difficulty">★★★★☆</span>
+                </div>
+                
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-book-open"></i> Description</h3>
+            <div class="description">
+                <p>Proof of Work (PoW) is a decentralized consensus algorithm used to validate transactions and secure blockchain networks. Miners compete to solve a computationally intensive cryptographic puzzle, which requires finding a nonce that results in a hash below a target threshold. This process ensures that adding new blocks to the blockchain is resource-intensive, deterring malicious actors.</p><p>In Bitcoin, PoW is integral to achieving distributed agreement without a central authority. The difficulty of the puzzle adjusts dynamically to maintain a consistent block creation rate, typically every 10 minutes. Successful miners are rewarded with cryptocurrency, incentivizing participation.</p><p>While PoW provides robust security, it has faced criticism for its high energy consumption. Alternative consensus mechanisms like Proof of Stake (PoS) have emerged to address environmental concerns, but PoW remains widely adopted due to its proven reliability in securing major blockchains.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-chart-line"></i> Computational Complexity</h3>
+            <div class="complexity-chart">
+                <div class="bar" style="height: 40%; background: #4cc9f0;">
+                    <div class="bar-value">O(1)</div>
+                    <div class="bar-label">Best</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #4361ee;">
+                    <div class="bar-value">O(2^N)</div>
+                    <div class="bar-label">Average</div>
+                </div>
+                <div class="bar" style="height: 100%; background: #3a0ca3;">
+                    <div class="bar-value">O(2^N)</div>
+                    <div class="bar-label">Worst</div>
+                </div>
+                <div class="bar" style="height: 70%; background: #f72585;">
+                    <div class="bar-value">O(1)</div>
+                    <div class="bar-label">Spatial</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-code"></i> Implementation</h3>
+            <div class="tabs">
+                
+                <div class="tab active" data-lang="c">
+                    C
+                </div>
+                
+                <div class="tab " data-lang="cpp">
+                    C++
+                </div>
+                
+                <div class="tab " data-lang="python">
+                    PYTHON
+                </div>
+                
+            </div>
+
+            
+            <div class="code-container active" id="code-c">
+                <div class="code-header">
+                    <span>proof_of_work.c</span>
+                    <button class="copy-btn" data-target="code-c">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-c">#include <stdio.h>
+#include <string.h>
+#include <openssl/sha.h>
+
+void sha256(const char *str, char output[65]) {
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+    SHA256_CTX sha256;
+    SHA256_Init(&sha256);
+    SHA256_Update(&sha256, str, strlen(str));
+    SHA256_Final(hash, &sha256);
+    for (int i = 0; i < SHA256_DIGEST_LENGTH; i++)
+        sprintf(output + (i * 2), "%02x", hash[i]);
+    output[64] = 0;
+}
+
+void proof_of_work(const char *prev_hash, int difficulty, int *nonce, char *hash_result) {
+    char target[difficulty + 1];
+    memset(target, '0', difficulty);
+    target[difficulty] = '\0';
+    char data[256];
+    char output[65];
+    *nonce = 0;
+    while (1) {
+        sprintf(data, "%s%d", prev_hash, *nonce);
+        sha256(data, output);
+        if (strncmp(output, target, difficulty) == 0) {
+            strcpy(hash_result, output);
+            return;
+        }
+        (*nonce)++;
+    }
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-cpp">
+                <div class="code-header">
+                    <span>proof_of_work.cpp</span>
+                    <button class="copy-btn" data-target="code-cpp">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-cpp">#include <iostream>
+#include <string>
+#include <openssl/sha.h>
+
+std::string sha256(const std::string str) {
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+    SHA256_CTX sha256;
+    SHA256_Init(&sha256);
+    SHA256_Update(&sha256, str.c_str(), str.size());
+    SHA256_Final(hash, &sha256);
+    char buffer[2*SHA256_DIGEST_LENGTH+1] = {0};
+    for (int i = 0; i < SHA256_DIGEST_LENGTH; i++)
+        sprintf(buffer + i*2, "%02x", hash[i]);
+    return std::string(buffer);
+}
+
+std::pair<int, std::string> proof_of_work(std::string prev_hash, int difficulty) {
+    int nonce = 0;
+    std::string target(difficulty, '0');
+    while (true) {
+        std::string data = prev_hash + std::to_string(nonce);
+        std::string hash_result = sha256(data);
+        if (hash_result.substr(0, difficulty) == target)
+            return {nonce, hash_result};
+        nonce++;
+    }
+}</code></pre>
+            </div>
+            
+            <div class="code-container " id="code-python">
+                <div class="code-header">
+                    <span>proof_of_work.python</span>
+                    <button class="copy-btn" data-target="code-python">Copy Code <i class="fas fa-copy"></i></button>
+                </div>
+                <pre><code class="language-python">import hashlib
+
+def proof_of_work(prev_hash, difficulty):
+    nonce = 0
+    target = '0' * difficulty
+    while True:
+        data = f"{prev_hash}{nonce}".encode()
+        hash_result = hashlib.sha256(data).hexdigest()
+        if hash_result[:difficulty] == target:
+            return nonce, hash_result
+        nonce += 1</code></pre>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="sidebar-card">
+    <h3><i class="fas fa-list"></i> Popular Algorithms</h3>
+    <ul class="algo-list">
+        
+        <li>
+            <a href="../algorithms/quick_sort.html">
+                <i class="fas fas fa-sort-amount-down"></i> Quick Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/binary_search.html">
+                <i class="fas fas fa-search"></i> Binary Search
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/dijkstra.html">
+                <i class="fas fas fa-sitemap"></i> Dijkstra
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/heap_sort.html">
+                <i class="fas fas fa-sort-numeric-down"></i> Heap Sort
+            </a>
+        </li>
+        
+        <li>
+            <a href="../algorithms/strassen.html">
+                <i class="fas fas fa-bezier-curve"></i> Strassen
+            </a>
+        </li>
+        
+    </ul>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-tags"></i> Categories</h3>
+    <div class="tag-list">
+        
+            <span class="tag">
+                <a href="../categories/cryptography.html">
+                    Cryptography
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/blockchain.html">
+                    Blockchain
+                </a>
+            </span>
+        
+            <span class="tag">
+                <a href="../categories/consensus.html">
+                    Consensus
+                </a>
+            </span>
+        
+    </div>
+</div>
+        <div class="sidebar-card">
+    <h3><i class="fas fa-info-circle"></i> Curiosities</h3>
+    <p>The first Bitcoin block (Genesis Block) included a hidden message referencing a financial crisis headline. | Bitcoin's PoW consumes more energy annually than some small countries. | The term 'mining' is analogous to extracting gold through labor-intensive processes.</p>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Creation Year</h3>
+        <p>2008</p>
+    </div>
+    <div class="property-card" style="margin-top: 15px; text-align: center;">
+
+        <h3>Author</h3>
+        <p>Satoshi Nakamoto</p>
+    </div>
+</div>
+    </div>
+</div>
+
+
+        <footer>
+            <p>©  AlgoWiki - Algorithm Catalog</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>
