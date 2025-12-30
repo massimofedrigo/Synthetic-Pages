@@ -1,1 +1,2 @@
-# AlgoWiki
+# Synthetic Pages
+ Work in progress...
